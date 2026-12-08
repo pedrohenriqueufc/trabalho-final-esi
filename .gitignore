@@ -1,0 +1,15 @@
+# Ambiente virtual e caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Clone do Flask (analisado, mas nao faz parte do projeto)
+flask/
+
+# Dados brutos: contem e-mails dos autores dos commits (dados pessoais de terceiros)
+data/events.csv
+
+# Saidas de teste rapido
+data_teste/
+*Zone.Identifier

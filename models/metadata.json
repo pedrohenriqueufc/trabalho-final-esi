@@ -1,0 +1,52 @@
+{
+  "created_at": "2026-12-07T10:37:45",
+  "task": "Predicao de Mudanca de Software (label=1: arquivo sera alterado no proximo trimestre)",
+  "champion": "GradBoosting lr=0.05 depth=3",
+  "selection_metric": "pr_auc",
+  "features": [
+    "total_changes_history",
+    "complexity",
+    "nloc",
+    "n_changes",
+    "lines_added",
+    "lines_deleted",
+    "n_authors",
+    "changes_last_30d",
+    "lines_churn",
+    "days_since_last_change",
+    "file_age_days"
+  ],
+  "threshold": 0.5,
+  "train_rows_final": 4098,
+  "split": {
+    "train_rows": 3178,
+    "test_rows": 874,
+    "train_until": "2023-03-06",
+    "test_from": "2023-06-06",
+    "gap_months": 3
+  },
+  "test_metrics": {
+    "GradBoosting lr=0.05 depth=3": {
+      "f1": 0.550921435499515,
+      "mcc": 0.19615647278460166,
+      "roc_auc": 0.6605174450430724,
+      "pr_auc": 0.526407347507134,
+      "acc": 0.4702517162471396
+    },
+    "Baseline: classe majoritaria": {
+      "f1": 0.0,
+      "mcc": 0.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.3489702517162471,
+      "acc": 0.6510297482837528
+    },
+    "Baseline: so days_since_last_change": {
+      "f1": 0.47796610169491527,
+      "mcc": 0.21272971474582136,
+      "roc_auc": 0.6999423780575642,
+      "pr_auc": 0.48994707902684304,
+      "acc": 0.6475972540045767
+    }
+  },
+  "note": "As metricas de teste vem do campeao treinado so com o treino; model.joblib foi retreinado com todos os dados."
+}
