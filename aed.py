@@ -17,7 +17,7 @@ plt.rcParams["figure.figsize"] = (10, 6)
 # 1. CARREGAMENTO DOS DADOS
 # ------------------------------------------------------------
 
-df = pd.read_csv("dataset.csv")
+df = pd.read_csv("data/dataset.csv")
 
 df["snapshot"] = pd.to_datetime(df["snapshot"])
 
@@ -68,6 +68,11 @@ print(df["snapshot"].nunique())
 
 print("\nDuplicatas de arquivo e snapshot:")
 print(df.duplicated(subset=["file", "snapshot"]).sum())
+
+print("\nRegistros com complexity = 0:")
+print((df["complexity"] == 0).sum())
+print("\nRegistros com nloc = 0:")
+print((df["nloc"] == 0).sum())
 
 # ------------------------------------------------------------
 # 4. DISTRIBUICAO DA VARIAVEL TARGET
@@ -260,14 +265,9 @@ plt.show()
 # 11. EVOLUCAO DAS METRICAS AO LONGO DO TEMPO
 # ------------------------------------------------------------
 
-metricas_temporais = [
-    "complexity",
-    "nloc",
-    "n_changes",
-    "lines_churn",
-    "n_authors",
-    "changes_last_30d"
-]
+metricas_temporais = ["complexity", "nloc", "n_changes", "lines_churn",
+                      "n_authors", "changes_last_30d",
+                      "total_changes_history", "file_age_days"]
 
 evolucao = df.groupby("snapshot")[metricas_temporais].mean()
 
